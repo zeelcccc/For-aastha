@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Propose Day Aastha ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: white;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 30px 25px;
+      border-radius: 20px;
+      max-width: 420px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      z-index: 5;
+    }
+    h1 {
+      font-size: 2.2em;
+      margin-bottom: 10px;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+    h2 { font-weight: 400; margin-bottom: 15px; }
+    p { font-size: 1.1em; line-height: 1.6; min-height: 120px; }
+    .heart { font-size: 3em; animation: beat 1s infinite; margin: 10px 0; }
+    @keyframes beat { 50% { transform: scale(1.25); } }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff; }
+      to { text-shadow: 0 0 30px #ff2f6d; }
+    }
+    .btns { margin-top: 20px; }
+    .btn {
+      padding: 12px 22px;
+      margin: 5px;
+      border-radius: 25px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 1em;
+    }
+    .yes { background: #fff; color: #ff2f6d; }
+    .no { background: #ff2f6d; color: white; position: relative; }
+    .fall {
+      position: fixed;
+      top: -10px;
+      animation: fall linear infinite;
+      z-index: 1;
+    }
+    @keyframes fall { to { transform: translateY(110vh); } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 class="glow">Happy Propose Day 💍</h1>
+    <h2>My Dear Aastha</h2>
+    <div class="heart">❤️</div>
+    <p id="type"></p>
+    <div class="btns">
+      <button class="btn yes" onclick="accepted()">YES 💖</button>
+      <button class="btn no" onmouseover="moveNo()">NO 😜</button>
+    </div>
+  </div>
+  <script>
+    function createSparkle() {
+      const sparkle = document.createElement('div');
+      sparkle.classList.add('sparkle');
+      sparkle.style.left = Math.random() * window.innerWidth + 'px';
+      sparkle.style.bottom = '0px';
+      sparkle.style.animationDuration = 2 + Math.random() * 3 + 's';
+      document.body.appendChild(sparkle);setTimeout(() => {
+    sparkle.remove();
+  }, 4000);
+}
+
+setInterval(createSparkle, 200);
+
+  </script>
+<audio autoplay loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_8b6b13fdf1.mp3" type="audio/mpeg">
+  </audio>  <script>
+    const text = `From the moment you came into my life, everything became more beautiful.
+
+On this special Propose Day, I just want to say —
+
+Aastha, will you be mine forever?
+
+— Zeel ❤️`;
+    let i = 0;
+    function typeEffect() {
+      if (i < text.length) {
+        document.getElementById('type').innerHTML += text.charAt(i) === '
+' ? '<br>' : text.charAt(i);
+        i++;
+        setTimeout(typeEffect, 50);
+      }
+    }
+    typeEffect();
+
+    function createFall(symbol) {
+      const el = document.createElement('div');
+      el.className = 'fall';
+      el.innerText = symbol;
+      el.style.left = Math.random() * window.innerWidth + 'px';
+      el.style.fontSize = 20 + Math.random() * 20 + 'px';
+      el.style.animationDuration = 3 + Math.random() * 4 + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 7000);
+    }
+    setInterval(() => createFall('❤️'), 300);
+    setInterval(() => createFall('🌹'), 700);
+
+    function moveNo() {
+      const no = document.querySelector('.no');
+      no.style.left = Math.random() * 100 + 'px';
+      no.style.top = Math.random() * 100 + 'px';
+    }
+    function accepted() {
+      alert('Yayyy! 💍❤️ I knew it!');
+    }
+  </script></body>
+</html>
